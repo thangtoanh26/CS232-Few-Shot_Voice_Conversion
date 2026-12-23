@@ -1,0 +1,23 @@
+# Evaluation protocol configuration
+protocol:
+  seed: 1234
+  n_utts_per_category: 20
+  ref_lengths_s: [3, 10, 30, 60]
+  categories:
+    esd: [neutral, happy, angry, sad, surprise]
+    ears: [whisper, shout, laugh, breath, conversational]
+  gender_combos: [M2M, M2F, F2M, F2F]
+  ref_categories: [neutral]   # Target reference MUST be neutral/regular
+  skip_wer_categories: [laugh, breath]
+  ast_tag_map:
+    laugh: [Laughter]
+    whisper: [Whispering]
+    shout: [Shout, Yell, Screaming]
+    breath: [Breathing, Sigh]
+
+eval_models:
+  whisper: openai/whisper-large-v3-turbo
+  wavlm_sv: microsoft/wavlm-base-plus-sv
+  emotion2vec: emotion2vec/emotion2vec_plus_base
+  ast: MIT/ast-finetuned-audioset-10-10-0.4593
+  utmos_repo: tarepan/SpeechMOS:v1.2.0

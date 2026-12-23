@@ -1,0 +1,81 @@
+# Base configuration for Few-shot Expressive Voice Conversion
+# NOTE: audio parameters MUST match nvidia/bigvgan_v2_22khz_80band_256x config.json exactly
+# (sampling_rate=22050, n_fft=1024, win_size=1024, hop_size=256, num_mels=80, fmin=0, fmax=null).
+audio:
+  sr: 22050
+  n_fft: 1024
+  win: 1024
+  hop: 256
+  n_mels: 80
+  fmin: 0
+  fmax: null
+  ssl_sr: 16000
+  target_dbfs: -23.0
+  trim_top_db: 40.0
+
+f0:
+  backend: crepe
+  fmin: 50.0
+  fmax: 1100.0
+  crepe_periodicity_threshold: 0.4
+  min_voiced_ratio: 0.05
+  sigma_floor: 0.05
+
+content:
+  backend: hubert_soft   # hubert_soft (256-d) | wavlm6 (1024-d) | mhubert147 (768-d, Vietnamese)
+  layer: 9               # used by mhubert147
+
+speaker:
+  cond_model: ecapa
+  eval_model: wavlm_sv
+  n_ref_utts_train: 4
+  ref_chunk_s: 3.0
+
+vocoder:
+  name: nvidia/bigvgan_v2_22khz_80band_256x
+  repo_dir: external/BigVGAN
+
+paths:
+  data_root: data
+  cache_root: cache
+  ckpt_root: checkpoints
+  results_root: results
+
+model:
+  mode: cfm
+  d_model: 384
+  n_layers: 6
+  n_heads: 4
+  ffn_mult: 4
+  conv_kernel: 31
+  dropout: 0.1
+  f0_bins: 256
+  spk_dim: 192
+  use_f0: true
+  use_energy: true
+  sigma_min: 0.0001
+  cfg_drop_prob: 0.1
+  cfg_scale: 0.7
+  cfm_steps: 16
+
+data:
+  crop_frames: 256
+  perturb_probs: [0.2, 0.4, 0.4]  # [orig, p1, p2]
+  datasets: [vctk, esd, ears]
+
+train:
+  batch_size: 32
+  lr: 2.0e-4
+  weight_decay: 0.01
+  warmup_steps: 2000
+  max_steps: 200000
+  grad_clip: 1.0
+  amp: true
+  log_every: 50
+  val_every: 1000
+  save_every: 2000
+  vocode_every: 5000
+  keep_last: 3
+  num_workers: 2
+
+seed: 1234

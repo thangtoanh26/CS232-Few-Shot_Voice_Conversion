@@ -1,0 +1,23 @@
+# Runtime dependencies for Colab / Kaggle (do NOT pin torch/torchaudio — Colab preinstalls them)
+numpy
+scipy
+soundfile
+librosa
+pyyaml
+pandas
+tqdm
+matplotlib
+tensorboard
+transformers>=4.40
+accelerate
+einops
+torchcrepe
+pyworld
+praat-parselmouth
+speechbrain>=1.0
+huggingface_hub
+funasr
+modelscope
+jiwer
+gradio>=4.0
+pytest

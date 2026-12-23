@@ -1,0 +1,6 @@
+# Lightweight local dev / test dependencies (Windows Python 3.14 friendly)
+numpy
+scipy
+soundfile
+pyyaml
+pytest

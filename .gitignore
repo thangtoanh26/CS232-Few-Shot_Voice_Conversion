@@ -1,0 +1,36 @@
+# Data and artifacts
+/data/
+/cache/
+/checkpoints/
+/results/
+*.wav
+*.flac
+*.mp3
+*.ogg
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.safetensors
+
+# External repos
+external/
+BigVGAN/
+seed-vc/
+
+# Python / venv
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Logs / OS
+runs/
+events.out.tfevents.*
+.DS_Store
+Thumbs.db
+*.tmp

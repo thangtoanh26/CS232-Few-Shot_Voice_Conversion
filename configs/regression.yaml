@@ -1,0 +1,6 @@
+# Regression decoder configuration (inherits configs/base.yaml)
+model:
+  mode: regression
+
+train:
+  max_steps: 100000
